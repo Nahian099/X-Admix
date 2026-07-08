@@ -216,3 +216,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Data — never commit participant-level data
+data/
+*.csv
+*.tsv
+*.vcf
+*.vcf.gz
+*.bed
+*.bim
+*.fam
+
+# Stripped notebook outputs (avoid committing AoU cell counts < 20)
+*.ipynb
+
+# Local env / secrets
+.env
+*.log
