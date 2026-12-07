@@ -22,7 +22,7 @@ Genomic annotation: GWAS Catalog and Ensembl REST APIs for gene mapping.
 
 ```
 src/attn_analysis.py                          attention weight extraction and plots
-notebooks/00_feature_selection.ipynb          per-fold SNP feature selection (RFE + random forest)
+notebooks/00_feature_selection.ipynb          per-fold feature selection for genotype, LA and SDOH (random forest pipeline)
 notebooks/01_gwas_neuro_asthma_genes.ipynb    neuro-immune asthma genes from the GWAS Catalog
 notebooks/02_train_ablation_aou.ipynb         model training, W&B sweep and stream ablations (All of Us)
 notebooks/03_interpretability_big.ipynb       interpretability analysis (BIG cohort)
