@@ -13,7 +13,7 @@ The code covers the full workflow: feature selection, model training with hyperp
 Deep learning: multi-head cross-attention, transformer-style fusion, attention pooling, gated multimodal fusion (PyTorch).
 Training: nested cross-validation with an inner validation split, early stopping, cosine learning-rate schedule, mixed precision (AMP), reproducible seeding.
 Hyperparameter optimization: Bayesian sweeps with Weights & Biases.
-Feature selection: chi-squared filtering, recursive feature elimination, permutation importance, SHAP, per-fold KNN imputation.
+Feature selection: per-fold two-pipeline ensemble (L1-regularized logistic regression and random forest, with chi-squared or recursive-feature-elimination pre-screening), ranking features on the training fold by permutation importance and SHAP; per-fold KNN imputation.
 Interpretability: Captum (feature ablation, layer gradient x activation), SHAP, attention weight analysis, stream ablation, cross-method consensus of feature interactions.
 Statistics: Nadeau-Bengio corrected t-tests for cross-validated metrics.
 Genomic annotation: GWAS Catalog and Ensembl REST APIs for gene mapping.
