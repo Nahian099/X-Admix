@@ -6,7 +6,7 @@ Python and PyTorch code for the X-Admix preprint on medRxiv. https://doi.org/10.
 
 X-Admix is a multimodal deep learning model that integrates three data types for disease risk prediction: SNP genotypes, local ancestry, and social determinants of health (SDOH). Each modality is embedded as a sequence of tokens with genomic position and chromosome encodings. Three pairwise cross-attention streams (genotype to ancestry, genotype to SDOH, ancestry to SDOH) are pooled with learned CLS tokens and combined through a softmax gate. The fused representation is passed to a random forest classifier.
 
-The code covers the full workflow: feature selection, model training with hyperparameter search and stream ablations, and an interpretability analysis that identifies gene-environment and gene-ancestry interactions. It was applied to the BIG Initiative cohort and replicated on All of Us whole-exome data.
+The code covers the full workflow: feature selection, model training with hyperparameter search and stream ablations, and an interpretability analysis that identifies gene-environment and gene-ancestry interactions. It was applied to the BIG Initiative cohort and replicated on All of Us.
 
 ## Methods used
 
