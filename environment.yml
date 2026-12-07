@@ -176,6 +176,7 @@ dependencies:
     - nlpaug==1.1.11
     - nltk==3.8.1
     - numba==0.59.1
+    - numpy==1.24.4
     - oauthlib==3.2.2
     - omegaconf==2.3.0
     - opencensus==0.11.4
@@ -268,6 +269,7 @@ dependencies:
     - tokenizers==0.21.1
     - tomli==2.2.1
     - toolz==0.12.1
+    - torch==2.5.1  # CUDA 12.1 build (2.5.1+cu121) used for the paper
     - tornado==6.4.1
     - tqdm==4.67.0
     - traitlets==5.14.3
