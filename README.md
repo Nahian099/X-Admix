@@ -29,9 +29,13 @@ notebooks/03_interpretability_big.ipynb       interpretability analysis (BIG coh
 notebooks/04_interpretability_aou.ipynb       interpretability replication (All of Us)
 ```
 
+## Example data
+No participant data are included. `scripts/make_synthetic_data.py` generates synthetic data in the BIG input format. Results on these data are illustrative only. Run `python scripts/make_synthetic_data.py --out notebooks/data` to generate it.
+
+
 ## Running the code
 
-1. Run 00_feature_selection to write the per-fold selected SNP and local ancestry features to selected_feats/.
+1. 1. Run 00_feature_selection to write the per-fold selected SNP and local ancestry features to selected_feats/. For local ancestry, set "clip_lo": 0 and "clip_hi": 1 in FIXED_CONFIG and point the input to the LA matrix.
 2. Run 02_train_ablation_aou to tune and evaluate the model. Set DISABLED_STREAM to "", "ge", "le" or "gl" to run the full model or an ablation.
 3. Run 03 or 04 with the chosen hyperparameters. Each retrains the model per fold, exports Captum and SHAP attributions to captum_outputs/, and writes the interaction tables (Q1 to Q7) to the output folder.
 
