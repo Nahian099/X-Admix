@@ -27,7 +27,7 @@ notebooks/01_gwas_neuro_asthma_genes.ipynb    neuro-immune asthma genes from the
 notebooks/02_train_ablation_aou.ipynb         model training, W&B sweep and stream ablations (All of Us)
 notebooks/03_interpretability_big.ipynb       interpretability analysis (BIG cohort)
 notebooks/04_interpretability_aou.ipynb       interpretability replication (All of Us)
-notebooks/02b_train_ablation_big.ipynb        model training, W&B sweep, stream ablations, fixed-gate and classifier comparisons (BIG)
+notebooks/02b_train_ablation_big.ipynb        model training, W&B sweep, fixed-gate and classifier comparisons (BIG)
 notebooks/05_baselines_big.ipynb              tuned baselines (BIG)
 notebooks/feature_selection_adaptation_original_code/   BIG per-fold feature selection and fold splits, adapted from Tahmin et al. (2025), Sci Rep 15:40243
 notebooks/plink_commands.txt                  genotype QC and LD pruning
