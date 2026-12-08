@@ -2,7 +2,8 @@
 make_synthetic_data.py
 
 Generates a fully SYNTHETIC example dataset in the input format expected by
-notebooks/03_interpretability_big.ipynb (files under data/).
+the BIG notebooks (02b_train_ablation_big, 03_interpretability_big,
+05_baselines_big; files under data/).
 
 No participant data were used to create these files: every value is drawn
 from fixed, hand-chosen distributions with a fixed seed. Feature names are
@@ -105,6 +106,11 @@ def main(out, n, n_snp, n_la, n_folds, k_snp, k_la, seed):
     pd.DataFrame({"SNP": snp_cols + la_cols,
                   "Gene": rng.choice(GENES, size=n_snp + n_la)}).to_csv(
         os.path.join(out, "gene_snp_merged.csv"), index=False)
+
+    # ---- global ancestry (AFR proportion); used only to align samples in 05_baselines_big ----
+    pd.DataFrame({"#sample": [s.replace("_", "-") for s in samples],
+                  "AFR": rng.uniform(0.6, 0.95, size=n).round(4)}).to_csv(
+        os.path.join(out, "global_ancestry.csv"), index=False)
 
     # ---- write the main input files in the notebook's expected layout ----
     geno.to_csv(os.path.join(out, "features_pruned_aa.csv"))               # read with index_col='Unnamed: 0'
