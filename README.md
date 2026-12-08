@@ -27,6 +27,11 @@ notebooks/01_gwas_neuro_asthma_genes.ipynb    neuro-immune asthma genes from the
 notebooks/02_train_ablation_aou.ipynb         model training, W&B sweep and stream ablations (All of Us)
 notebooks/03_interpretability_big.ipynb       interpretability analysis (BIG cohort)
 notebooks/04_interpretability_aou.ipynb       interpretability replication (All of Us)
+notebooks/02b_train_ablation_big.ipynb        model training, W&B sweep, stream ablations, fixed-gate and classifier comparisons (BIG)
+notebooks/05_baselines_big.ipynb              tuned baselines (BIG)
+notebooks/feature_selection_adaptation_original_code/   BIG per-fold feature selection and fold splits, adapted from Tahmin et al. (2025), Sci Rep 15:40243
+notebooks/plink_commands.txt                  genotype QC and LD pruning
+scripts/make_synthetic_data.py                synthetic example data in the BIG input format
 ```
 
 ## Example data
@@ -35,7 +40,7 @@ No participant data are included. `scripts/make_synthetic_data.py` generates syn
 
 ## Running the code
 
-1. 1. Run 00_feature_selection to write the per-fold selected SNP and local ancestry features to selected_feats/. For local ancestry, set "clip_lo": 0 and "clip_hi": 1 in FIXED_CONFIG and point the input to the LA matrix.
+1. Run 00_feature_selection to write the per-fold selected SNP and local ancestry features to selected_feats/. For local ancestry, set "clip_lo": 0 and "clip_hi": 1 in FIXED_CONFIG and point the input to the LA matrix.
 2. Run 02_train_ablation_aou to tune and evaluate the model. Set DISABLED_STREAM to "", "ge", "le" or "gl" to run the full model or an ablation.
 3. Run 03 or 04 with the chosen hyperparameters. Each retrains the model per fold, exports Captum and SHAP attributions to captum_outputs/, and writes the interaction tables (Q1 to Q7) to the output folder.
 
@@ -43,7 +48,7 @@ Notebook 01 is independent and only needs a GWAS Catalog studies download.
 
 ## Requirements
 
-Python 3.10, PyTorch, Captum, SHAP, scikit-learn, imbalanced-learn, pandas, NumPy, SciPy, Matplotlib, Seaborn, PyArrow, Weights & Biases and requests. A GPU is recommended for training.
+Python 3.10, PyTorch, Captum, SHAP, scikit-learn, imbalanced-learn, pandas, NumPy, SciPy, Matplotlib, Seaborn, PyArrow, Weights & Biases and requests. A GPU is recommended for training. Create the environment with conda env create -f environment.yml.
 
 ## Data
 
